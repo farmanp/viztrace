@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # JavaScript/TypeScript service (Node.js)
+  js-service:
+    build:
+      context: ./backend/js_service
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - JS_SERVICE_PORT=3001
+    mem_limit: 256m
+    restart: unless-stopped
+
+  # Java execution service
+  java-runner:
+    build:
+      context: ./backend/java_service
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - JAVA_SERVICE_PORT=3002
+    mem_limit: 512m
+    network_mode: bridge
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # Go execution service
+  go-runner:
+    build:
+      context: ./backend/go_service
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - GO_SERVICE_PORT=3003
+    mem_limit: 256m
+    network_mode: bridge
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # Rust execution service
+  rust-runner:
+    build:
+      context: ./backend/rust_service
+      dockerfile: Dockerfile
+    ports:
+      - "3004:3004"
+    environment:
+      - RUST_SERVICE_PORT=3004
+    mem_limit: 1g  # Rust compiler needs more memory
+    network_mode: bridge
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # C++ execution service (with GDB)
+  cpp-runner:
+    build:
+      context: ./backend/cpp_service
+      dockerfile: Dockerfile
+    ports:
+      - "3005:3005"
+    environment:
+      - CPP_SERVICE_PORT=3005
+    mem_limit: 256m
+    network_mode: bridge
+    security_opt:
+      - no-new-privileges:true
+    cap_add:
+      - SYS_PTRACE  # Required for GDB
+    restart: unless-stopped
+
+  # Python backend (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - JS_SERVICE_URL=http://js-service:3001
+      - JAVA_SERVICE_URL=http://java-runner:3002
+      - GO_SERVICE_URL=http://go-runner:3003
+      - RUST_SERVICE_URL=http://rust-runner:3004
+      - CPP_SERVICE_URL=http://cpp-runner:3005
+    depends_on:
+      - js-service
+      - java-runner
+      - go-runner
+      - rust-runner
+      - cpp-runner
+    restart: unless-stopped
+
+  # Frontend (Vite dev server or nginx for production)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    driver: bridge
