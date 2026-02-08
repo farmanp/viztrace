@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Python Code Visualizer - a tool that visualizes Python code structure and runtime behavior. Features include AST visualization, call graphs, complexity analysis, and step-through execution with data structure visualization (HashMap, Array).
+**VizTrace** - a polyglot code execution visualizer supporting 7 languages (Python, JavaScript, TypeScript, Go, Java, Rust, C++). Features include AST visualization, call graphs, complexity analysis, and step-through execution with data structure visualization (HashMap, Array).
 
 ## Commands
 
