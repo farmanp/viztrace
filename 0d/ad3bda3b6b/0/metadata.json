@@ -1,0 +1,31 @@
+{
+  "cli_version": "0.4.5",
+  "checkpoint_id": "0dad3bda3b6b",
+  "session_id": "aac96306-0c19-4da8-91d3-1f11849ff89d",
+  "strategy": "manual-commit",
+  "created_at": "2026-02-18T18:48:26.428205Z",
+  "branch": "audit-hardening-trace-sandbox",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "README.md"
+  ],
+  "agent": "Claude Code",
+  "turn_id": "0077423644d6",
+  "token_usage": {
+    "input_tokens": 691,
+    "cache_creation_tokens": 38520,
+    "cache_read_tokens": 279735,
+    "output_tokens": 28,
+    "api_call_count": 9
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-02-18T18:48:26.386891Z",
+    "agent_lines": 25,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 25,
+    "agent_percentage": 100
+  },
+  "transcript_path": ".claude/projects/-Users-farman-Documents-projects-data-structure-visualizer/aac96306-0c19-4da8-91d3-1f11849ff89d.jsonl"
+}
