@@ -99,6 +99,7 @@ VizTrace will show:
 - [Language Services](docs/language-services.md) - How each language tracer works
 - [API Reference](docs/api-reference.md) - Backend API documentation
 - [Deployment](docs/deployment.md) - Production deployment guide
+- [Troubleshooting](docs/troubleshooting.md) - Common issues and solutions
 
 ## Contributing
 
@@ -123,18 +124,30 @@ python3 -m py_compile main.py  # Syntax check
 viztrace/
 ├── src/                    # React frontend
 │   ├── components/         # UI components
-│   ├── parsers/           # Tree-sitter integration
-│   └── runtimes/          # Client-side execution (Pyodide)
-├── backend/               # FastAPI backend
-│   ├── analysis/          # AST, call graph, complexity
-│   ├── runtime/           # Python execution
-│   ├── js_service/        # JavaScript/TypeScript execution
-│   ├── go_service/        # Go execution
-│   ├── java_service/      # Java execution
-│   ├── rust_service/      # Rust execution
-│   └── cpp_service/       # C++ execution (GDB)
-├── docs/                  # Documentation
-└── docker-compose.yml     # Full stack deployment
+│   │   ├── CodeEditor.tsx      # Monaco editor with line highlighting
+│   │   ├── GraphView.tsx       # Cytoscape.js graph visualization
+│   │   ├── Controls.tsx        # Playback controls
+│   │   ├── TraceTable.tsx      # Step-by-step execution table
+│   │   ├── HashMapView.tsx     # Dictionary/map visualization
+│   │   ├── ArrayView.tsx       # Array visualization with pointers
+│   │   ├── ConsolePanel.tsx    # stdout/stderr display
+│   │   ├── RepoReviewMode.tsx  # Git repository analysis mode
+│   │   └── HelpModal.tsx       # Keyboard shortcuts help
+│   ├── parsers/            # Tree-sitter integration
+│   ├── runtimes/           # Client-side execution (Pyodide)
+│   └── utils/              # Shared utilities
+├── backend/                # FastAPI backend
+│   ├── analysis/           # AST, call graph, complexity
+│   ├── runtime/            # Python sandboxed execution
+│   ├── repo/               # Git operations for repo review
+│   ├── js_service/         # JavaScript/TypeScript execution
+│   ├── go_service/         # Go execution
+│   ├── java_service/       # Java execution
+│   ├── rust_service/       # Rust execution
+│   └── cpp_service/        # C++ execution (GDB/MI)
+├── docs/                   # Documentation
+├── scripts/                # Build and setup scripts
+└── docker-compose.yml      # Full stack deployment
 ```
 
 ## License
